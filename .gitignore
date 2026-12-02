@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+outputs/
+data/day01_data.zip
+data/SOURCE.txt
