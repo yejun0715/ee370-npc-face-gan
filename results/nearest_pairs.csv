@@ -1,0 +1,7 @@
+stage,seed_or_data_index_a,seed_or_data_index_b,mae_rgb
+training_reference,914,1516,5.1085
+base01,1018,1035,3.4566
+base10,1018,1030,1.3246
+base30,1030,1048,4.0462
+slow30,1022,1030,3.8259
+slow80,1036,1038,2.078

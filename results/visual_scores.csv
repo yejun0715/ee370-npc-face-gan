@@ -1,0 +1,6 @@
+stage,sample_count,pass_count,pass_percent,no_outline,eyes_unclear,mouth_unclear
+base01,50,0,0,50,0,0
+base10,50,0,0,50,0,0
+base30,50,14,28,0,11,25
+slow30,50,50,100,0,0,0
+slow80,50,48,96,0,1,1

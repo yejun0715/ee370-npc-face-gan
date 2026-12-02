@@ -1,0 +1,7 @@
+stage,mean_pair_mae_rgb,corner_mae_to_white_rgb
+training_reference,23.4885,0.0
+base01,4.0379,123.5847
+base10,1.6151,124.3707
+base30,12.3418,52.0579
+slow30,16.5592,23.7989
+slow80,16.6505,4.264

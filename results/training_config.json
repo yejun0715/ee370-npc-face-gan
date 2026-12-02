@@ -1,0 +1,16 @@
+{
+  "train_seed": 370,
+  "samples": 2000,
+  "latent": 100,
+  "width": 24,
+  "batch_size": 64,
+  "learning_rate": 0.0002,
+  "epochs": 30,
+  "device": "cpu",
+  "torch_version": "2.11.0+cpu",
+  "threads": 4,
+  "python": "3.11.4",
+  "data_sha256": "2649f45567b1aa2c36539b7dfcbda940c0af7bcdbb3dc3c2b8caf5984c0f0bd8",
+  "generator_parameters": 696144,
+  "discriminator_parameters": 391968
+}
