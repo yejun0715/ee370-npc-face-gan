@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC 얼굴 스튜디오</title><link rel="stylesheet" href="/studio.css"><script src="/studio.js" defer></script></head>
+<body>
+<header><div class="shell bar"><div class="brand"><i aria-hidden="true"></i> NPC 얼굴 스튜디오</div><div class="meta">DCGAN <b>·</b> 64 × 64 RGB</div></div></header>
+<main class="shell">
+<h1>두 시드 사이의 얼굴</h1>
+<p class="intro">두 캐릭터의 입력 벡터를 섞어 중간 얼굴을 탐색하고, 마음에 드는 결과를 저장하세요.</p>
+<div class="layout">
+<section class="work" aria-label="생성한 얼굴">
+<div class="portraits">
+<figure class="endpoint"><img id="faceA" alt="시드 A 얼굴"><figcaption>시드 A <strong id="captionA">42</strong></figcaption></figure>
+<figure class="current"><img id="current" alt="선택한 혼합 비율의 얼굴"><figcaption>선택한 얼굴 <strong id="percent">50%</strong></figcaption></figure>
+<figure class="endpoint"><img id="faceB" alt="시드 B 얼굴"><figcaption>시드 B <strong id="captionB">87</strong></figcaption></figure>
+</div>
+<div class="mix"><label for="step">얼굴 B의 혼합 비율</label><output id="mixValue" for="step">50%</output>
+<input id="step" type="range" min="0" max="10" step="1" value="5"><div class="limits"><span>A · 0%</span><span>B · 100%</span></div></div>
+<div id="strip" class="strip" aria-label="보간 후보 11장"></div>
+</section>
+<aside><h2>생성 설정</h2><form id="settings">
+<label for="epoch">학습 체크포인트</label><select id="epoch"><option value="1">1 에폭</option><option value="10">10 에폭</option><option value="30" selected>30 에폭</option></select>
+<div class="seedfields"><label>시드 A<input type="number" id="seedA" min="0" max="2147483647" step="1" required value="42"></label>
+<label>시드 B<input type="number" id="seedB" min="0" max="2147483647" step="1" required value="87"></label></div>
+<div class="actions"><button id="apply" type="submit">시드 적용</button><button id="shuffle" class="secondary" type="button">무작위 시드</button></div>
+</form><hr><h2>결과 저장</h2><a id="savePng" class="download" aria-disabled="true">선택한 얼굴 PNG <span aria-hidden="true">↓</span></a>
+<a id="saveGif" class="download" aria-disabled="true">11단계 보간 GIF <span aria-hidden="true">↓</span></a>
+<p id="status" role="status" aria-live="polite">모델을 불러오는 중…</p></aside>
+</div></main></body></html>
