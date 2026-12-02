@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import torch
 
-from model import EPOCHS, MAX_SEED, between, load_generator
+from model import ROOT, EPOCHS, MAX_SEED, between, load_generator
 
 ASSETS = Path(__file__).resolve().parent
 FILES = {"/": ("studio.html", "text/html"), "/studio.css": ("studio.css", "text/css"),
@@ -20,15 +20,16 @@ FILES = {"/": ("studio.html", "text/html"), "/studio.css": ("studio.css", "text/
 model_lock = threading.Lock()
 
 
-@lru_cache(maxsize=len(EPOCHS))
-def checkpoint(epoch):
-    return load_generator(epoch)
+@lru_cache(maxsize=5)
+def checkpoint(epoch, run):
+    directory = ROOT / "results" / ("lower_d" if run == "lower_d" else "") / "models"
+    return load_generator(epoch, directory)
 
 
 @lru_cache(maxsize=24)
-def make_strip(epoch, seed_a, seed_b):
+def make_strip(epoch, run, seed_a, seed_b):
     with model_lock:
-        model = checkpoint(epoch)
+        model = checkpoint(epoch, run)
         return [between(model, seed_a, seed_b, step) for step in range(11)]
 
 
@@ -70,18 +71,20 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             query = parse_qs(request.query, keep_blank_values=True)
-            epoch = number(query, "epoch", 30, 1, 30)
-            if epoch not in EPOCHS:
-                raise ValueError("저장한 에폭은 1, 10, 30입니다.")
+            epoch = number(query, "epoch", 30, 1, 80)
+            run = query.get("run", ["base"])[0]
+            allowed = {"base": EPOCHS, "lower_d": (30, 80)}
+            if run not in allowed or epoch not in allowed[run]:
+                raise ValueError("지원하는 실험과 에폭 조합을 선택하세요.")
             a = number(query, "a", 42, 0, MAX_SEED)
             b = number(query, "b", 87, 0, MAX_SEED)
-            images = make_strip(epoch, a, b)
+            images = make_strip(epoch, run, a, b)
             if request.path == "/api/strip":
                 self.reply_json({"frames": [base64.b64encode(png(im)).decode() for im in images]})
                 return
             step = number(query, "step", 5, 0, 10)
             kind = query.get("type", ["png"])[0]
-            prefix = f"npc_e{epoch}_a{a}_b{b}"
+            prefix = f"npc_{run}_e{epoch}_a{a}_b{b}"
             if kind == "png":
                 self.send_bytes(png(images[step]), "image/png", filename=f"{prefix}_t{step:02}.png")
             elif kind == "gif":

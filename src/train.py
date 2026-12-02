@@ -56,10 +56,10 @@ def train(args):
     generator.apply(initialize)
     discriminator.apply(initialize)
     opt_g = torch.optim.Adam(generator.parameters(), lr=RATE, betas=(0.5, 0.999))
-    opt_d = torch.optim.Adam(discriminator.parameters(), lr=RATE, betas=(0.5, 0.999))
+    opt_d = torch.optim.Adam(discriminator.parameters(), lr=args.d_rate, betas=(0.5, 0.999))
     loss_function = nn.BCEWithLogitsLoss()
     metadata = dict(train_seed=TRAIN_SEED, samples=len(images), latent=LATENT, width=WIDTH,
-                    batch_size=BATCH, learning_rate=RATE, epochs=args.epochs, device=str(device),
+                    batch_size=BATCH, learning_rate=RATE, discriminator_rate=args.d_rate, epochs=args.epochs, device=str(device),
                     torch_version=str(torch.__version__), threads=args.threads, python=platform.python_version(),
                     data_sha256=hashlib.sha256(args.data.read_bytes()).hexdigest(),
                     generator_parameters=sum(p.numel() for p in generator.parameters()),
@@ -121,8 +121,11 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=ROOT / "runs" / "retrain")
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--d-rate", type=float, default=RATE, help="판별기의 학습률")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     options = parser.parse_args()
     if options.epochs < 1 or options.threads < 1:
         parser.error("에폭과 스레드 수는 1 이상이어야 합니다.")
+    if not 0 < options.d_rate < 1:
+        parser.error("판별기 학습률은 0과 1 사이여야 합니다.")
     train(options)

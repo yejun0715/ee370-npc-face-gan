@@ -27,7 +27,8 @@ function updateStep() {
 async function generate() {
     if (!settings.reportValidity()) return;
     const request = ++revision;
-    const params = {epoch: get("epoch").value, a: get("seedA").value, b: get("seedB").value};
+    const [run, epoch] = get("epoch").value.split(":");
+    const params = {run, epoch, a: get("seedA").value, b: get("seedB").value};
     get("status").textContent = "모델에서 얼굴을 생성하는 중…";
     try {
         const response = await fetch("/api/strip?" + new URLSearchParams(params));
@@ -66,5 +67,10 @@ get("shuffle").addEventListener("click", () => {
     get("seedB").value = values[1] >>> 1;
     generate();
 });
+for (const [id, kind] of [["savePng", "PNG"], ["saveGif", "GIF"]]) {
+    get(id).addEventListener("click", () => {
+        if (active) get("status").textContent = kind + " 다운로드 요청 · " + active.epoch + " 에폭";
+    });
+}
 step.addEventListener("input", updateStep);
 generate();

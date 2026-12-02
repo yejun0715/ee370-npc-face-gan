@@ -19,7 +19,7 @@
 <div id="strip" class="strip" aria-label="보간 후보 11장"></div>
 </section>
 <aside><h2>생성 설정</h2><form id="settings">
-<label for="epoch">학습 체크포인트</label><select id="epoch"><option value="1">1 에폭</option><option value="10">10 에폭</option><option value="30" selected>30 에폭</option></select>
+<label for="epoch">학습 체크포인트</label><select id="epoch"><option value="base:1">기본 · 1 에폭</option><option value="base:10">기본 · 10 에폭</option><option value="base:30">기본 · 30 에폭</option><option value="lower_d:30">낮은 D 학습률 · 30 에폭</option><option value="lower_d:80" selected>낮은 D 학습률 · 80 에폭</option></select>
 <div class="seedfields"><label>시드 A<input type="number" id="seedA" min="0" max="2147483647" step="1" required value="42"></label>
 <label>시드 B<input type="number" id="seedB" min="0" max="2147483647" step="1" required value="87"></label></div>
 <div class="actions"><button id="apply" type="submit">시드 적용</button><button id="shuffle" class="secondary" type="button">무작위 시드</button></div>
